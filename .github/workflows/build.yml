@@ -1,0 +1,20 @@
+name: Build APK
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o combat-phase1.zip -d app
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y zip unzip openjdk-17-jdk autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
+          pip install buildozer==1.5.0 cython==0.29.36 setuptools
+      - run: cd app && buildozer android debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/bin/*.apk
