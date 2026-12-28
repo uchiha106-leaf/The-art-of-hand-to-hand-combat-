@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o combat-phase1.zip -d app
+      - run: unzip -o "combat-phase1 (1).zip" -d app
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
